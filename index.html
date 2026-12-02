@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra Công nghệ 12 — Bài 8 &amp; Bài 9</title>
+<style>
+:root{--ink:#17302d;--muted:#60716d;--teal:#087e78;--teal2:#dff3ef;--gold:#efb44b;--paper:#f4f7f3;--line:#dce5df;--red:#b3473c;--green:#16724b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:36px max(20px,calc((100vw - 1120px)/2));background:linear-gradient(130deg,#073e42,#087e78 65%,#27a792);color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0}
+header p{max-width:760px;margin:12px 0 0;color:#e0f1ed}
+.wrap{max-width:1120px;margin:auto;padding:22px 20px 70px}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #183c3010}
+.panel{padding:18px 20px;margin:0 0 18px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:6px 10px;border-radius:99px;background:var(--teal2);color:#075e58;font-size:13px;font-weight:700}
+.pill.gold{background:#fff0cf;color:#815500}
+.field{border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;color:var(--ink);background:#fff}
+.namefield{width:min(100%,270px)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 15px;cursor:pointer}
+.primary{background:var(--teal);color:#fff}.secondary{background:#e9efeb;color:var(--ink)}.danger{background:#fff0ee;color:#9b332b}
+button:hover{filter:brightness(.96)}
+.progressline{display:flex;align-items:center;gap:12px;margin-top:15px}
+progress{width:100%;height:10px;accent-color:var(--teal)}
+#progressText{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+nav a{background:#fff;border:1px solid var(--line);padding:7px 11px;border-radius:99px;color:var(--teal);font-size:13px;text-decoration:none;font-weight:700}
+.section{margin-top:30px;scroll-margin-top:18px}
+.sectionhead{padding:18px 20px;border-radius:16px;background:#e4f1ec;margin:0 0 14px;border-left:5px solid var(--teal)}
+.sectionhead h2{margin:0 0 4px;font-size:22px}
+.sectionhead p{margin:0;color:var(--muted)}
+.card{padding:18px 20px;margin:12px 0;scroll-margin-top:20px}
+.qtitle{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qnum{background:#e4f1ec;color:#086e67;border-radius:8px;padding:3px 8px;font-size:13px;font-weight:800;white-space:nowrap}
+.qtext{font-weight:650}
+.meta{font-size:12px;color:var(--muted);margin-top:2px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#83b9af;background:#f7fbf9}
+.opt input{margin-top:4px;accent-color:var(--teal);flex:0 0 auto}
+.opt b{color:var(--teal);min-width:18px}
+.tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tfitem{border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.tfstatement{margin:0 0 8px}
+.tfchoice{display:flex;gap:8px}
+.tfchoice label{padding:5px 9px;border-radius:8px;background:#f1f5f2;font-size:13px;cursor:pointer}
+.tfchoice input{accent-color:var(--teal)}
+textarea{width:100%;min-height:74px;resize:vertical}
+.feedback{display:none;margin-top:13px;padding:11px 13px;border-radius:10px;font-size:14px}
+.feedback.show{display:block}
+.feedback.good{background:#e8f5ee;color:#155a39}
+.feedback.bad{background:#fff0ee;color:#85382f}
+.feedback.neutral{background:#eef3f0;color:#354b43}
+.itemresult{font-weight:800}
+#results{display:none;scroll-margin-top:20px;border:2px solid #77bcae}
+#results.show{display:block}
+.score{font-size:30px;font-weight:850;color:var(--teal);margin:3px 0}
+.resultgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.resultbox{background:#f2f7f4;border-radius:10px;padding:12px}
+.source{font-size:13px;color:var(--muted)}
+.source a{color:#087e78}
+.smallprint{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:700px){.options,.tfgrid,.resultgrid{grid-template-columns:1fr}header{padding:28px 20px}.card{padding:15px}.wrap{padding-left:13px;padding-right:13px}}
+@media print{body{background:#fff}header{background:#fff;color:#000;padding:15px}.toolbar,nav,.progressline,#results,.feedback{display:none!important}.panel,.card{box-shadow:none;break-inside:avoid}.section{break-before:auto}.opt{border-color:#aaa}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Công nghệ 12 · Lâm nghiệp và Thủy sản</div>
+  <h1>Đề kiểm tra Bài 8 &amp; Bài 9</h1>
+  <p>Vai trò và triển vọng của thủy sản · Các nhóm thủy sản và một số phương thức nuôi phổ biến</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="toprow">
+      <div class="pills"><span class="pill">100 câu</span><span class="pill">60 trắc nghiệm 4 lựa chọn</span><span class="pill">20 đúng / sai</span><span class="pill">20 trả lời ngắn</span><span class="pill gold">Bài 8: 50 câu · Bài 9: 50 câu</span></div>
+      <input id="studentName" class="field namefield" placeholder="Họ và tên (không bắt buộc)" aria-label="Họ và tên">
+    </div>
+    <p class="smallprint">Mỗi câu được tính 1 điểm. Ở phần đúng/sai, mỗi câu có 4 nhận định; cần chọn đúng cả 4 nhận định để được 1 điểm. Phần trả lời ngắn được chấm tự động theo từ khóa, nên hãy đối chiếu đáp án mẫu nếu em diễn đạt theo cách khác.</p>
+    <div class="toolbar">
+      <button class="primary" id="submitBtn">Nộp bài và xem kết quả</button>
+      <button class="secondary" id="printBtn">In đề</button>
+      <button class="danger" id="resetBtn">Làm lại</button>
+    </div>
+    <div class="progressline"><progress id="progress" value="0" max="100"></progress><span id="progressText">Đã trả lời 0/100</span></div>
+  </section>
+  <nav aria-label="Đi đến phần"><a href="#mcq">I · Trắc nghiệm</a><a href="#tf">II · Đúng / sai</a><a href="#short">III · Trả lời ngắn</a><a href="#sources">Nguồn tham khảo</a></nav>
+  <section id="results" class="panel" aria-live="polite"></section>
+  <div id="exam"></div>
+  <section id="sources" class="panel source">
+    <strong>Nguồn tham khảo để xây dựng câu hỏi</strong>
+    <ul>
+      <li><a href="https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/18/12-sach-giao-khoa-cong-nghe-12-lam-nghiep-thuy-san-ket-noi-tri-thuc-17634602886751490432555.pdf#page=41" target="_blank" rel="noreferrer">Sách giáo khoa Công nghệ 12 – Lâm nghiệp và Thủy sản, Bài 8 (trang 41–45)</a></li>
+      <li><a href="https://sqhx-hanoi.mediacdn.vn/91579363132710912/2025/11/18/12-sach-giao-khoa-cong-nghe-12-lam-nghiep-thuy-san-ket-noi-tri-thuc-17634602886751490432555.pdf#page=46" target="_blank" rel="noreferrer">Sách giáo khoa Công nghệ 12 – Lâm nghiệp và Thủy sản, Bài 9 (trang 46–49)</a></li>
+      <li><a href="https://www.thivien.org/cong-nghe-12-kn/trac-nghiem-bai-8-vai-tro-va-trien-vong-cua-thuy-san-lnts.jsp" target="_blank" rel="noreferrer">Ngân hàng trắc nghiệm Bài 8 – Thi Viện / Haylamdo</a></li>
+      <li><a href="https://baikiemtra.lxi.edu.vn/0506/de-kiem-tra-luyen-tap-trac-nghiem-cong-nghe-12-ln-ts-ket-noi-bai-8-vai-tro-va-trien-vong-cua-thuy-san.html" target="_blank" rel="noreferrer">Đề luyện tập Bài 8 – Bài Kiểm Tra LXI</a></li>
+      <li><a href="https://www.thivien.org/cong-nghe-12-kn/trac-nghiem-bai-9-cac-nhom-thuy-san-va-mot-so-phuong-thuc-nuoi-pho-lnts.jsp" target="_blank" rel="noreferrer">Ngân hàng trắc nghiệm Bài 9 – Thi Viện / Haylamdo</a></li>
+      <li><a href="https://hoc24.vn/index.php/trac-nghiem/bai-9-cac-nhom-thuy-san-va-mot-so-phuong-thuc-nuoi-pho-bien.1166905" target="_blank" rel="noreferrer">Câu hỏi trắc nghiệm Bài 9 – Hoc24</a></li>
+    </ul>
+    <p>Câu hỏi trong đề được biên soạn lại và bổ sung tình huống vận dụng dựa trên nội dung hai bài; phần số liệu mục tiêu được hiểu theo nội dung sách giáo khoa.</p>
+  </section>
+</main>
+<script>
+const mcq = [
+["Vai trò dinh dưỡng nổi bật của thủy sản đối với con người là gì?",["Cung cấp nguồn thực phẩm giàu protein từ nhiều nhóm sinh vật","Cung cấp chủ yếu tinh bột dễ tiêu từ cá và động vật đáy","Cung cấp nguồn chất béo duy nhất thay thế rau củ hằng ngày","Cung cấp phần lớn vitamin từ các loài cá nước ngọt"],0,"Thủy sản gồm cá, giáp xác, thân mềm, rong và tảo; đây là nguồn thực phẩm giàu protein."],
+["Hoạt động nuôi và khai thác thủy sản góp phần thúc đẩy ngành nào phát triển?",["Công nghiệp chế biến thủy sản và các sản phẩm xuất khẩu","Công nghiệp luyện kim và sản xuất vật liệu xây dựng","Ngành khai thác khoáng sản ngoài khơi và lọc hóa dầu","Ngành trồng trọt lương thực tại các vùng nội địa"],0,"Nguồn nguyên liệu thủy sản hỗ trợ chế biến cá, tôm, nước mắm và tăng giá trị xuất khẩu."],
+["Theo nội dung bài học, kim ngạch xuất khẩu thủy sản Việt Nam năm 2022 đạt khoảng bao nhiêu?",["11 tỉ USD","9 tỉ USD","13 tỉ USD","15 tỉ USD"],0,"Sách nêu kim ngạch năm 2022 đạt 11 tỉ USD."],
+["Nghề khai thác và nuôi trồng thủy sản hỗ trợ đời sống người dân chủ yếu bằng cách nào?",["Tạo việc làm, tăng thu nhập và góp phần ổn định đời sống","Tạo việc làm thời vụ nhưng làm giảm nguồn thu tại địa phương","Tăng thu nhập chủ yếu bằng cách chuyển đổi toàn bộ đất nông nghiệp","Ổn định đời sống bằng cách giảm nhu cầu lao động trong sản xuất"],0,"Ngành thủy sản tạo nhiều việc làm, giúp người dân tăng thu nhập và ổn định đời sống."],
+["Hoạt động khai thác thủy sản xa bờ có thể góp phần khẳng định chủ quyền biển đảo vì sao?",["Ngư dân hiện diện, lao động và phối hợp bảo vệ an ninh trên vùng biển Việt Nam","Tàu cá có thể thay thế mọi nhiệm vụ của lực lượng quốc phòng trên biển","Sản lượng đánh bắt xa bờ tự động xác định đường biên giới trên biển","Hoạt động đánh bắt khiến mọi tranh chấp biển đảo chấm dứt ngay lập tức"],0,"Hoạt động của ngư dân trên vùng biển thuộc chủ quyền quốc gia cùng phối hợp với lực lượng chức năng có ý nghĩa về chủ quyền và an ninh."],
+["Ngoài thực phẩm và nguyên liệu chế biến, thủy sản còn có thể được dùng làm gì?",["Làm thức ăn chăn nuôi và đáp ứng một số nhu cầu giải trí","Thay thế hoàn toàn phân bón và nguồn nước trong trồng trọt","Làm vật liệu xây dựng chính cho các công trình ven biển","Cung cấp nhiên liệu trực tiếp cho phương tiện giao thông"],0,"Bài học còn nêu vai trò cung cấp thức ăn chăn nuôi và đáp ứng nhu cầu vui chơi, giải trí."],
+["Lợi thế tự nhiên nào hỗ trợ Việt Nam phát triển thủy sản biển?",["Bờ biển dài, vùng đặc quyền kinh tế rộng và nguồn lợi khá phong phú","Bờ biển ngắn, ít vũng vịnh nhưng có nhiều đồng cỏ chăn nuôi","Vùng biển hẹp, nguồn lợi hạn chế và ít khu vực nước lợ","Địa hình núi cao liên tục, thuận lợi riêng cho nuôi cá nước lạnh"],0,"Việt Nam có bờ biển dài hơn 3 260 km, vùng đặc quyền kinh tế rộng và nguồn thủy sản khá phong phú."],
+["Địa hình ven biển nào phù hợp nuôi thủy sản nước mặn, nước lợ?",["Vũng vịnh, đầm phá và vùng rừng ngập mặn","Đồi núi cao, thung lũng khô và đất badan","Cao nguyên, hồ chứa sâu và ruộng bậc thang","Đồng cỏ rộng, đất phù sa và khu dân cư"],0,"Vũng vịnh, đầm phá và rừng ngập mặn ven biển tạo điều kiện nuôi nước mặn, nước lợ."],
+["Hệ thống tự nhiên nào ở đất liền tạo điều kiện nuôi thủy sản nước ngọt?",["Sông, suối, kênh và rạch phân bố trong nội địa","Vịnh biển, cửa biển và đầm phá ven bờ","Rừng ngập mặn, bãi triều và vùng cửa sông","Thềm lục địa, đảo xa và vùng đặc quyền kinh tế"],0,"Sông, suối, kênh rạch là những môi trường có thể nuôi thủy sản nước ngọt."],
+["Theo mục tiêu được nêu trong sách, tổng sản lượng thủy sản Việt Nam đến năm 2030 là khoảng bao nhiêu?",["9,8 triệu tấn","7,0 triệu tấn","2,8 triệu tấn","14,0 triệu tấn"],0,"Mục tiêu tổng sản lượng đến năm 2030 là 9,8 triệu tấn."],
+["Trong mục tiêu sản lượng năm 2030, sản lượng nuôi trồng được đặt ở mức khoảng bao nhiêu?",["7,0 triệu tấn","2,8 triệu tấn","9,8 triệu tấn","3,5 triệu tấn"],0,"Sách nêu sản lượng nuôi đạt 7,0 triệu tấn."],
+["Trong mục tiêu sản lượng năm 2030, sản lượng khai thác được đặt ở mức khoảng bao nhiêu?",["2,8 triệu tấn","7,0 triệu tấn","9,8 triệu tấn","14,0 triệu tấn"],0,"Sách nêu sản lượng khai thác đạt 2,8 triệu tấn."],
+["Tốc độ tăng trưởng giá trị sản xuất thủy sản Việt Nam đến năm 2030 được đặt mục tiêu khoảng bao nhiêu mỗi năm?",["3,0–4,0%","1,0–2,0%","5,0–6,0%","7,0–8,0%"],0,"Mức mục tiêu trong bài là khoảng 3,0–4,0% mỗi năm."],
+["Theo số liệu bài học, tiêu thụ thủy sản bình quân đầu người thế giới tăng từ mức nào năm 1961 lên mức nào năm 2018?",["Từ 9 kg lên 20,5 kg","Từ 12 kg lên 18,5 kg","Từ 7 kg lên 17,5 kg","Từ 10 kg lên 22,5 kg"],0,"Bài nêu mức tăng từ 9 kg năm 1961 lên 20,5 kg năm 2018."],
+["Dự báo được nêu trong bài về tiêu thụ thủy sản thế giới đến năm 2030 là gì?",["Tăng khoảng 18%, tương đương khoảng 28 triệu tấn so với năm 2018","Tăng khoảng 8%, tương đương khoảng 18 triệu tấn so với năm 2018","Tăng khoảng 28%, tương đương khoảng 18 triệu tấn so với năm 2018","Giảm khoảng 18%, tương đương khoảng 28 triệu tấn so với năm 2018"],0,"Dự báo trong bài là tăng 18%, tương đương khoảng 28 triệu tấn so với năm 2018."],
+["Khoảng bao nhiêu phần trăm thủy sản làm thực phẩm năm 2030 được dự báo tiêu thụ ở châu Á?",["Khoảng 71%","Khoảng 51%","Khoảng 61%","Khoảng 81%"],0,"Bài học nêu khoảng 71% lượng thủy sản làm thực phẩm được tiêu thụ ở châu Á."],
+["Mục tiêu kim ngạch xuất khẩu sản phẩm thủy sản chế biến đến năm 2030 được nêu ở mức nào?",["Khoảng 14–16 tỉ USD mỗi năm","Khoảng 9–11 tỉ USD mỗi năm","Khoảng 11–13 tỉ USD mỗi năm","Khoảng 16–18 tỉ USD mỗi năm"],0,"Mục tiêu được nêu là khoảng 14–16 tỉ USD/năm."],
+["Tầm nhìn năm 2045 trong bài đặt Việt Nam hướng tới vị trí nào về sản xuất và xuất khẩu thủy sản?",["Trở thành một trong ba nước dẫn đầu thế giới","Trở thành một trong năm nước dẫn đầu khu vực","Trở thành nước đứng đầu thế giới ở mọi nhóm sản phẩm","Trở thành một trong mười nước dẫn đầu châu Á"],0,"Tầm nhìn là trở thành một trong ba nước sản xuất và xuất khẩu thủy sản dẫn đầu thế giới."],
+["Phát triển thủy sản bền vững thường cần cân bằng những phương diện nào?",["Kinh tế, nguồn lợi thủy sản và môi trường","Sản lượng, diện tích ao nuôi và số lượng tàu cá","Xuất khẩu, chế biến công nghiệp và tiêu dùng nội địa","Lao động, vốn đầu tư và giá bán sản phẩm"],0,"Bài học nhấn mạnh tính bền vững về kinh tế, nguồn lợi thủy sản và môi trường."],
+["Một hướng tái cơ cấu ngành thủy sản phù hợp với từng địa phương là gì?",["Gắn tổ chức sản xuất với điều kiện vùng và khả năng thích ứng khí hậu","Áp dụng một mô hình nuôi duy nhất cho mọi tỉnh thành","Chuyển toàn bộ hoạt động khai thác sang đánh bắt ven bờ","Tách sản xuất khỏi điều kiện tự nhiên để tăng sản lượng ngay"],0,"Tái cơ cấu cần gắn với điều kiện từng vùng, địa phương và thích ứng biến đổi khí hậu."],
+["Tổ chức sản xuất theo chuỗi giá trị thủy sản có thể giúp đạt kết quả nào?",["Giảm chi phí và nâng chất lượng, hiệu quả, sức cạnh tranh sản phẩm","Loại bỏ hoàn toàn khâu bảo quản và tiêu thụ khỏi sản xuất","Tăng số trung gian nhưng không ảnh hưởng giá thành sản phẩm","Chuyển mọi khâu sản xuất sang các cơ sở nuôi quy mô nhỏ"],0,"Liên kết từ đầu vào đến tiêu thụ giúp giảm chi phí, tăng năng suất, chất lượng, hiệu quả và sức cạnh tranh."],
+["Xu hướng điều chỉnh tỉ lệ nuôi trồng và khai thác để phát triển bền vững là gì?",["Tăng tỉ lệ nuôi trồng và giảm tỉ lệ khai thác","Giảm tỉ lệ nuôi trồng và tăng tỉ lệ khai thác","Giữ nguyên tỉ lệ nuôi trồng và khai thác ở mọi vùng","Tăng đồng thời khai thác và nuôi trồng bằng mọi giá"],0,"Xu hướng là tăng tỉ lệ nuôi, giảm tỉ lệ khai thác để phát triển bền vững."],
+["Tổ chức hoạt động khai thác theo hướng bền vững cần gắn với điều gì?",["Bảo vệ nguồn lợi thủy sản và bảo vệ môi trường","Tăng cường khai thác mọi mùa vụ ở mọi vùng biển","Ưu tiên sản lượng trước rồi mới khôi phục nguồn lợi","Tập trung thiết bị lớn mà không cần quản lí sản lượng"],0,"Khai thác cần gắn với bảo vệ nguồn lợi và môi trường."],
+["Nhóm công nghệ nào phù hợp xu hướng phát triển thủy sản trong bối cảnh công nghiệp 4.0?",["Công nghệ sinh học, công nghệ nuôi tiên tiến và IoT","Công nghệ xây dựng, công nghệ dệt may và in ấn","Công nghệ khai khoáng, công nghệ luyện kim và cơ khí","Công nghệ truyền hình, công nghệ điện ảnh và âm thanh"],0,"Bài nêu ứng dụng công nghệ sinh học, công nghệ nuôi tiên tiến và IoT."],
+["Nuôi trồng theo các tiêu chuẩn VietGAP hoặc GlobalGAP hỗ trợ mục tiêu nào?",["Quản lí quy trình, hạn chế dịch bệnh và bảo đảm môi trường","Tăng mật độ nuôi tối đa mà không cần theo dõi dịch bệnh","Giảm yêu cầu vệ sinh để hạ chi phí thức ăn đầu vào","Thay thế toàn bộ việc quản lí con giống và chất lượng nước"],0,"Tiêu chuẩn hỗ trợ quản lí các khâu, hạn chế dịch bệnh, tăng hiệu quả và bảo đảm vệ sinh môi trường."],
+["Yêu cầu nào thuộc phẩm chất cơ bản của người lao động trong ngành thủy sản?",["Có sức khỏe, chăm chỉ, chịu khó và trách nhiệm","Có thể lực tốt nhưng không cần phối hợp hay tuân thủ quy trình","Có kinh nghiệm riêng nhưng không cần cập nhật kiến thức","Có khả năng làm việc độc lập mà không cần chú ý an toàn"],0,"Bài học yêu cầu sức khỏe tốt, chăm chỉ, chịu khó và có trách nhiệm."],
+["Người lao động thủy sản cần trang bị kiến thức và kĩ năng nào?",["Kiến thức nghề nuôi, phòng trị bệnh, khai thác và bảo vệ thủy sản","Kiến thức thương mại đơn thuần, không cần hiểu đối tượng nuôi","Kĩ năng vận hành máy tính văn phòng, không cần biết kĩ thuật nuôi","Kiến thức đánh bắt xa bờ, không cần quan tâm môi trường nước"],0,"Người lao động cần kiến thức và kĩ năng về nuôi trồng, phòng trị bệnh, khai thác và bảo vệ thủy sản."],
+["Trong công việc thủy sản, yêu cầu về môi trường và quy định quốc tế là gì?",["Tuân thủ an toàn lao động, bảo vệ môi trường và công ước liên quan","Chỉ tuân thủ quy trình nội bộ nếu sản phẩm bán trong nước","Ưu tiên tốc độ sản xuất hơn an toàn lao động và xử lí chất thải","Chỉ quan tâm công ước quốc tế khi làm việc ngoài biển"],0,"Bài nhấn mạnh an toàn lao động, bảo vệ môi trường và tuân thủ công ước quốc tế liên quan."],
+["Định hướng nào phù hợp với triển vọng phát triển kinh tế biển được nêu trong bài?",["Phát triển thịnh vượng gắn với quốc phòng, an ninh và chủ quyền","Tăng trưởng sản lượng tách rời yêu cầu an ninh và toàn vẹn lãnh thổ","Phát triển vùng biển chỉ nhằm mở rộng khai thác ngắn hạn","Ưu tiên kinh tế biển nhưng không cần bảo vệ môi trường"],0,"Chiến lược gắn phát triển bền vững kinh tế biển với quốc phòng, an ninh và chủ quyền."],
+["Cách nào thể hiện tư duy phù hợp khi đánh giá nghề nghiệp thủy sản với bản thân?",["Xem xét sức khỏe, sự yêu thích sinh vật và khả năng làm việc ngoài trời","Chọn nghề chỉ theo mức lương dự kiến mà không tìm hiểu công việc","Đánh giá nghề dựa trên việc có phải làm việc với sinh vật hay không","Chỉ xét khả năng học lí thuyết, không xem yêu cầu thao tác thực tế"],0,"Bài học gợi ý tự đánh giá sự phù hợp, trong đó có yêu thiên nhiên, sinh vật và hoạt động ngoài trời."],
+
+["Theo nguồn gốc, các loài thủy sản được chia thành những nhóm nào?",["Bản địa và nhập nội","Nước ngọt và nước mặn","Ăn thực vật và ăn động vật","Cá có vảy và cá không vảy"],0,"Phân loại theo nguồn gốc gồm loài bản địa và loài nhập nội."],
+["Ví dụ nào gồm các loài thủy sản bản địa được nêu trong bài?",["Cá diếc, ốc nhồi và ếch đồng","Cá hồi vân, cá tầm và cá nheo Mỹ","Cá tra, cá hồi vân và cá tầm","Cá song, cá chim vây vàng và cá nheo Mỹ"],0,"Cá diếc, ốc nhồi và ếch đồng là ví dụ loài bản địa trong bài."],
+["Ví dụ nào gồm các loài thủy sản nhập nội được nêu trong bài?",["Cá hồi vân, cá tầm và cá nheo Mỹ","Cá diếc, ốc nhồi và ếch đồng","Cá chép, cua đồng và cá quả","Cá trắm cỏ, cá rô phi và cá diếc"],0,"Cá hồi vân, cá tầm và cá nheo Mỹ là các ví dụ nhập nội."],
+["Theo đặc điểm cấu tạo, thủy sản được chia thành bao nhiêu nhóm chính trong bài?",["Năm nhóm","Ba nhóm","Bốn nhóm","Sáu nhóm"],0,"Năm nhóm gồm cá, giáp xác, thân mềm, rong tảo, bò sát và lưỡng cư."],
+["Đặc điểm nào mô tả đúng nhóm cá trong phân loại sinh vật học của bài?",["Động vật có xương sống, bơi bằng vây và thở bằng mang","Động vật chân khớp, có vỏ giáp và nhiều đôi chân","Động vật thân mềm, thường có vỏ đá vôi bảo vệ cơ thể","Thực vật bậc thấp, có thể đơn bào hoặc đa bào"],0,"Nhóm cá là động vật có xương sống, bơi bằng vây và thở bằng mang."],
+["Tôm và cua được xếp vào nhóm nào theo đặc điểm cấu tạo?",["Động vật giáp xác thuộc nhóm chân khớp","Động vật thân mềm thuộc nhóm nhuyễn thể","Động vật có xương sống thuộc nhóm cá","Thực vật bậc thấp thuộc nhóm rong tảo"],0,"Tôm và cua là đại diện của động vật giáp xác, thuộc nhóm chân khớp."],
+["Đặc điểm nào phù hợp nhất với nhóm động vật thân mềm?",["Cơ thể mềm, một số loài có vỏ đá vôi che chở","Cơ thể có xương sống và di chuyển bằng vây","Cơ thể có bộ xương ngoài khớp nối và nhiều chân","Cơ thể là thực vật bậc thấp, sống đơn bào hoặc đa bào"],0,"Động vật thân mềm có cơ thể mềm, có thể có vỏ đá vôi tùy loài."],
+["Đặc điểm nào mô tả đúng nhóm rong và tảo?",["Thực vật bậc thấp, gồm dạng đơn bào hoặc đa bào","Động vật chân khớp, có vỏ cứng và các chân phân đốt","Động vật có xương sống, bơi bằng vây và thở bằng mang","Động vật thân mềm, có cơ thể mềm và một số có vỏ"],0,"Rong, tảo là thực vật bậc thấp; có dạng đơn bào hoặc đa bào."],
+["Ếch và ba ba được đặt trong nhóm nào theo cách phân loại của bài?",["Nhóm bò sát và lưỡng cư","Nhóm cá và giáp xác","Nhóm thân mềm và rong tảo","Nhóm động vật có vây và động vật có vỏ"],0,"Bài gộp bò sát và lưỡng cư thành một nhóm; ếch là lưỡng cư, ba ba là bò sát."],
+["Theo tính ăn, các loài thủy sản được chia thành những nhóm nào?",["Ăn thực vật, ăn tạp và ăn động vật","Ăn nổi, ăn đáy và ăn tầng giữa","Ăn tự nhiên, ăn nhân tạo và ăn hỗn hợp","Ăn phù du, ăn công nghiệp và ăn thực vật"],0,"Ba nhóm theo tính ăn là ăn thực vật, ăn tạp và ăn động vật."],
+["Cá trắm cỏ, cá rô phi và cá quả lần lượt đại diện cho những nhóm tính ăn nào?",["Ăn thực vật, ăn tạp và ăn động vật","Ăn tạp, ăn động vật và ăn thực vật","Ăn động vật, ăn thực vật và ăn tạp","Ăn thực vật, ăn động vật và ăn tạp"],0,"Bài nêu cá trắm cỏ ăn thực vật, cá rô phi ăn tạp, cá quả ăn động vật."],
+["Theo khả năng chịu mặn, thủy sản nuôi được chia thành những nhóm môi trường nào?",["Nước ngọt, nước lợ và nước mặn","Nước lạnh, nước ấm và nước nóng","Nước sâu, nước nông và nước chảy","Nước tự nhiên, nước xử lí và nước tuần hoàn"],0,"Phân loại theo độ mặn gồm nước ngọt, nước lợ và nước mặn."],
+["Cặp nào ghép đúng loài thủy sản với môi trường theo ví dụ trong bài?",["Cá chép – nước ngọt; cá song – nước mặn","Cá chép – nước mặn; cá song – nước ngọt","Cá hồi – nước lợ; cá diếc – nước mặn","Cá rô phi – nước mặn; cá tầm – nước ngọt"],0,"Bài lấy cá chép sống nước ngọt và cá song sống nước mặn làm ví dụ."],
+["Cặp nào gồm cá ôn đới, thích nghi với môi trường nước lạnh?",["Cá tầm và cá hồi vân","Cá rô phi và cá tra","Cá diếc và cá chép","Cá quả và cá trắm cỏ"],0,"Cá tầm và cá hồi vân thuộc nhóm cá ôn đới, nước lạnh."],
+["Cặp nào gồm cá nhiệt đới, thích nghi với môi trường nước ấm?",["Cá rô phi và cá tra","Cá tầm và cá hồi vân","Cá chép và cá hồi vân","Cá song và cá tầm"],0,"Cá rô phi và cá tra được xếp vào cá nhiệt đới, nước ấm."],
+["Nuôi quảng canh dựa chủ yếu vào nguồn nào để cung cấp giống và thức ăn?",["Nguồn con giống và thức ăn tự nhiên trong môi trường nuôi","Con giống nhân tạo và toàn bộ thức ăn công nghiệp","Con giống nhập khẩu và thức ăn chế biến theo khẩu phần","Con giống chọn lọc và hệ thống thức ăn tự động"],0,"Quảng canh dựa hoàn toàn vào con giống và thức ăn tự nhiên."],
+["Đặc điểm thường gặp của ao nuôi quảng canh là gì?",["Diện tích rộng, ít đầu tư cơ sở vật chất và mật độ nuôi thấp","Diện tích hẹp, thiết bị hiện đại và mật độ nuôi rất cao","Diện tích vừa, kiểm soát nghiêm và cấp thoát nước chủ động","Diện tích rộng, giống nhân tạo và thức ăn công nghiệp thường xuyên"],0,"Quảng canh thường có diện tích lớn, ít đầu tư cơ sở vật chất, mật độ thấp."],
+["Ưu điểm nào phù hợp với nuôi quảng canh?",["Vốn vận hành thấp và ít chịu rủi ro dịch bệnh, ô nhiễm","Năng suất cao và kiểm soát chặt mọi yếu tố tăng trưởng","Dễ quản lí hơn mọi phương thức và cho sản lượng cao nhất","Cần đầu tư lớn nhưng sản phẩm luôn đạt năng suất tối đa"],0,"Quảng canh có vốn vận hành thấp, ít rủi ro dịch bệnh và ô nhiễm."],
+["Nhược điểm nổi bật của nuôi quảng canh là gì?",["Năng suất, sản lượng thấp và quản lí vận hành khó khăn","Vốn ban đầu rất cao và phụ thuộc vào thiết bị hiện đại","Cần thức ăn công nghiệp và kiểm soát nghiêm nguồn nước","Khó sử dụng thức ăn tự nhiên và đòi hỏi giống nhân tạo"],0,"Bài nêu năng suất, sản lượng thấp và khó khăn trong quản lí, vận hành."],
+["Nuôi bán thâm canh kiểm soát quá trình tăng trưởng và sản lượng ở mức nào?",["Kiểm soát được một phần quá trình tăng trưởng và sản lượng","Kiểm soát hoàn toàn mọi yếu tố bằng thiết bị và công nghệ","Không kiểm soát được yếu tố nào ngoài mật độ thả nuôi","Chỉ kiểm soát lượng thức ăn mà không theo dõi sản lượng"],0,"Bán thâm canh kiểm soát được một phần quá trình tăng trưởng và sản lượng."],
+["Nguồn dinh dưỡng của thủy sản trong phương thức bán thâm canh gồm gì?",["Kết hợp nguồn thức ăn tự nhiên và thức ăn nhân tạo","Chỉ sử dụng thức ăn tự nhiên có sẵn trong ao nuôi","Chỉ sử dụng thức ăn công nghiệp được cấp tự động","Chủ yếu dựa vào con mồi nhập từ môi trường bên ngoài"],0,"Sự tăng trưởng phụ thuộc vào thức ăn tự nhiên và thức ăn nhân tạo."],
+["Ưu điểm nào phù hợp với nuôi bán thâm canh?",["Dễ vận hành, phù hợp kinh tế người nuôi và hiệu quả hơn quảng canh","Có năng suất cao nhất, nhưng luôn cần vốn lớn nhất trong ba phương thức","Không cần quản lí môi trường và không phát sinh chi phí thức ăn","Cho hiệu quả thấp hơn quảng canh nhưng dễ mở rộng mọi quy mô"],0,"Bán thâm canh dễ vận hành, phù hợp điều kiện kinh tế và hiệu quả cao hơn quảng canh."],
+["Hạn chế nào được nêu cho nuôi bán thâm canh?",["Chưa áp dụng công nghệ cao, năng suất thấp hơn nuôi thâm canh","Vốn vận hành luôn cao nhất và rủi ro vượt quá khả năng kiểm soát","Chỉ dùng giống tự nhiên và không thể bổ sung thức ăn nhân tạo","Diện tích ao luôn lớn nên không thể quản lí bằng lao động địa phương"],0,"Năng suất bán thâm canh thấp hơn thâm canh và chưa áp dụng công nghệ cao."],
+["Dấu hiệu nào cho thấy một mô hình đang nuôi thâm canh?",["Dùng giống nhân tạo, thức ăn công nghiệp và chủ động cấp thoát nước","Dựa hoàn toàn vào giống tự nhiên và lượng thức ăn sẵn có","Thả nuôi mật độ thấp trên diện tích lớn, ít thiết bị hỗ trợ","Chỉ bổ sung thức ăn tự nhiên và không theo dõi chất lượng nước"],0,"Thâm canh kiểm soát tăng trưởng qua giống nhân tạo, thức ăn công nghiệp và hệ thống nước chủ động."],
+["Ưu điểm của nuôi thâm canh thường đến từ đặc điểm nào?",["Quản lí chặt và ứng dụng công nghệ giúp tăng năng suất, hiệu quả","Giảm toàn bộ chi phí đầu tư nhờ không cần thiết bị hỗ trợ","Không cần người nuôi có kiến thức vì mọi yếu tố tự ổn định","Dựa vào nguồn thức ăn tự nhiên nên không phát sinh chi phí vận hành"],0,"Thâm canh ứng dụng công nghệ, quản lí vận hành chặt, thường đạt năng suất và hiệu quả cao."],
+["Rủi ro đáng lưu ý của nuôi thâm canh là gì?",["Vốn đầu tư lớn và có rủi ro cao nếu thiếu kiến thức, kĩ thuật","Năng suất thấp và khó có thể chủ động cấp thoát nước","Không thể sử dụng giống nhân tạo hoặc thức ăn công nghiệp","Sản phẩm luôn có giá bán thấp hơn mô hình quảng canh"],0,"Nuôi thâm canh cần vốn lớn; thiếu kiến thức, kĩ thuật làm rủi ro cao."],
+["Mô hình nào có khả năng phù hợp nhất với hộ nuôi vốn hạn chế, muốn tăng kiểm soát hơn quảng canh?",["Bán thâm canh, kết hợp thức ăn tự nhiên và thức ăn nhân tạo","Thâm canh, đầu tư hệ thống thiết bị và quản lí nghiêm ngặt","Quảng canh, dựa vào giống tự nhiên và diện tích ao rất rộng","Thâm canh, tăng mật độ tối đa nhưng không đào tạo kĩ thuật"],0,"Bán thâm canh dễ vận hành, phù hợp điều kiện kinh tế hơn và kiểm soát được một phần."],
+["Một hộ có diện tích đầm rộng, ít vốn đầu tư và dựa vào nguồn thức ăn tự nhiên. Họ đang áp dụng phương thức nào?",["Nuôi quảng canh với mật độ thả thấp và đầu tư cơ sở vật chất hạn chế","Nuôi bán thâm canh với giám sát tăng trưởng và thức ăn phối hợp","Nuôi thâm canh với cấp thoát nước chủ động và thiết bị hiện đại","Nuôi thâm canh với nguồn giống nhân tạo và quản lí môi trường"],0,"Diện tích rộng, đầu tư thấp, dựa vào nguồn tự nhiên là dấu hiệu của quảng canh."],
+["Mô hình nào thường đạt năng suất cao nhất nhưng đòi hỏi kiểm soát kĩ thuật nghiêm ngặt?",["Nuôi thâm canh, có hệ thống thiết bị và quản lí môi trường chặt","Nuôi bán thâm canh, dựa một phần vào nguồn thức ăn tự nhiên","Nuôi quảng canh, thả mật độ thấp và hạn chế đầu tư trang thiết bị","Nuôi quảng canh, tận dụng con giống và thức ăn có sẵn trong ao"],0,"Thâm canh có năng suất cao và yêu cầu quản lí, kĩ thuật tốt."],
+["Người nuôi muốn tăng sản lượng theo hướng thâm canh cần chuẩn bị đồng thời những gì?",["Vốn, giống nhân tạo, thức ăn công nghiệp và năng lực quản lí kĩ thuật","Diện tích tự nhiên lớn, giống tự nhiên và nguồn thức ăn sẵn có","Mật độ nuôi thấp, thiết bị tối thiểu và kế hoạch thu hoạch dài ngày","Nguồn nước tự nhiên, nhân lực phổ thông và quy trình quản lí đơn giản"],0,"Thâm canh đòi hỏi đầu tư vốn, các đầu vào có kiểm soát và năng lực kĩ thuật."],
+["Khi phân loại cá theo cả tính ăn và môi trường, kết luận nào hợp lí?",["Mỗi cách phân loại dựa trên tiêu chí riêng nên một loài có thể thuộc nhiều nhóm","Mỗi loài chỉ được xếp một nhóm duy nhất trong mọi cách phân loại","Nhóm tính ăn luôn quyết định loài sống ở nước ngọt hay nước mặn","Nhóm môi trường luôn xác định loài thuộc cá, giáp xác hay thân mềm"],0,"Các tiêu chí cấu tạo, tính ăn và môi trường độc lập; cùng loài có thể được xếp theo từng tiêu chí."],
+["Một ao dùng giống nhân tạo, thức ăn công nghiệp, nước cấp thoát chủ động nhưng người nuôi thiếu kĩ thuật. Nhận định nào đúng nhất?",["Đây là thâm canh, có ưu thế năng suất nhưng rủi ro vận hành tăng","Đây là quảng canh, có chi phí thấp nhưng cần nguồn thức ăn tự nhiên","Đây là bán thâm canh, không có yêu cầu quản lí chất lượng nước","Đây là quảng canh, có mức kiểm soát cao nhờ dùng thức ăn công nghiệp"],0,"Các dấu hiệu nhận biết là thâm canh; thiếu kiến thức, kĩ thuật làm rủi ro cao."],
+["Khi đề xuất phương thức nuôi cho địa phương, yếu tố nào nên được cân nhắc cùng nhau?",["Điều kiện tự nhiên, nguồn lực đầu tư và năng lực quản lí kĩ thuật","Chỉ giá bán hiện tại của một loài thủy sản trong một mùa vụ","Chỉ diện tích mặt nước, không xét nguồn giống hoặc thức ăn","Chỉ thiết bị sẵn có, không xét môi trường hay khả năng vận hành"],0,"Lựa chọn phương thức phù hợp cần căn cứ vào điều kiện thực tiễn và khả năng quản lí."]
+];
+
+const tf = [
+["Một hợp tác xã giới thiệu đóng góp của ngành thủy sản cho cộng đồng.",[
+"Thủy sản cung cấp thực phẩm giàu protein từ cá, giáp xác, thân mềm, rong và tảo.",
+"Thủy sản chỉ có giá trị dinh dưỡng khi được chế biến thành sản phẩm xuất khẩu.",
+"Nguyên liệu thủy sản có thể hỗ trợ ngành chế biến và làm tăng giá trị sản phẩm.",
+"Ngành thủy sản góp phần tạo việc làm, tăng thu nhập và ổn định đời sống."
+],[true,false,true,true],"Thủy sản có vai trò về thực phẩm, chế biến, xuất khẩu, việc làm và kinh tế."],
+["Một nhóm học sinh thảo luận về hoạt động của ngư dân trên biển.",[
+"Khai thác xa bờ trong vùng biển Việt Nam có thể góp phần khẳng định chủ quyền.",
+"Hoạt động của ngư dân luôn thay thế hoàn toàn vai trò của lực lượng chức năng.",
+"Ngư dân có thể phối hợp cứu hộ, cứu nạn và góp phần bảo đảm an ninh biển.",
+"Chỉ riêng sản lượng đánh bắt quyết định ranh giới chủ quyền trên biển."
+],[true,false,true,false],"Vai trò chủ quyền gắn với sự hiện diện, phối hợp và hoạt động hợp pháp của ngư dân."],
+["Một lớp phân tích điều kiện tự nhiên của nước ta.",[
+"Việt Nam có bờ biển dài hơn 3 260 km và vùng đặc quyền kinh tế rộng.",
+"Sông, suối, kênh rạch trong đất liền chỉ thích hợp nuôi thủy sản nước mặn.",
+"Vũng vịnh, đầm phá và rừng ngập mặn có thể thuận lợi cho nuôi nước mặn, lợ.",
+"Nguồn thủy sản phong phú là một trong các lợi thế tự nhiên được nêu trong bài."
+],[true,false,true,true],"Bài học nhắc tới bờ biển, vùng biển, vùng nước ven bờ và hệ thống nước nội địa."],
+["Một nhóm bạn đọc các mục tiêu phát triển đến năm 2030 trong sách.",[
+"Tổng sản lượng thủy sản được đặt mục tiêu khoảng 9,8 triệu tấn.",
+"Sản lượng nuôi trồng được đặt mục tiêu khoảng 2,8 triệu tấn.",
+"Sản lượng khai thác được đặt mục tiêu khoảng 7,0 triệu tấn.",
+"Tốc độ tăng trưởng giá trị sản xuất được đặt mục tiêu khoảng 3,0–4,0% mỗi năm."
+],[true,false,false,true],"Mục tiêu nêu tổng 9,8 triệu tấn, nuôi 7,0 triệu, khai thác 2,8 triệu và tăng trưởng 3–4%."],
+["Một bản tóm tắt đưa ra dự báo nhu cầu tiêu dùng thủy sản.",[
+"Mức tiêu thụ bình quân đầu người thế giới tăng từ 9 kg năm 1961 lên 20,5 kg năm 2018.",
+"Đến năm 2030, tiêu thụ thủy sản thế giới được dự báo giảm khoảng 18%.",
+"Khoảng 71% thủy sản làm thực phẩm năm 2030 được dự báo tiêu thụ ở châu Á.",
+"Nhu cầu tiêu dùng tăng là một cơ sở cho triển vọng của ngành thủy sản."
+],[true,false,true,true],"Các dự báo trong sách thể hiện nhu cầu thế giới tăng và tỉ lệ tiêu thụ cao tại châu Á."],
+["Một doanh nghiệp xem xét cơ hội chế biến và xuất khẩu.",[
+"Mục tiêu xuất khẩu thủy sản chế biến đến năm 2030 là khoảng 14–16 tỉ USD/năm.",
+"Tầm nhìn năm 2045 là Việt Nam đứng trong nhóm ba nước dẫn đầu sản xuất, xuất khẩu.",
+"Giá trị xuất khẩu tăng đồng nghĩa có thể bỏ qua yêu cầu về môi trường và nguồn lợi.",
+"Phát triển kinh tế biển được gắn với quốc phòng, an ninh và chủ quyền."
+],[true,true,false,true],"Mục tiêu xuất khẩu và tầm nhìn 2045 được gắn với định hướng phát triển bền vững."],
+["Một địa phương xây dựng kế hoạch phát triển thủy sản dài hạn.",[
+"Phát triển bền vững cân nhắc kinh tế, nguồn lợi thủy sản và môi trường.",
+"Tái cơ cấu ngành cần gắn với điều kiện từng vùng và khả năng thích ứng khí hậu.",
+"Tổ chức theo chuỗi giá trị có thể giảm chi phí, nâng chất lượng và sức cạnh tranh.",
+"Hoạt động khai thác bền vững nên tách rời nhiệm vụ bảo vệ nguồn lợi."
+],[true,true,true,false],"Các hướng chính gồm phát triển bền vững, tổ chức theo vùng và chuỗi giá trị, bảo vệ nguồn lợi."],
+["Một nhóm đề xuất cách tăng sản lượng khai thác.",[
+"Xu hướng bền vững là tăng tỉ lệ nuôi trồng và giảm tỉ lệ khai thác.",
+"Muốn bền vững, mọi địa phương cần tăng khai thác không phụ thuộc khả năng nguồn lợi.",
+"Hoạt động khai thác cần gắn với bảo vệ môi trường và nguồn lợi thủy sản.",
+"Ứng dụng công nghệ cao có thể là một hướng phát triển của ngành."
+],[true,false,true,true],"Bài nêu tăng nuôi, giảm khai thác, bảo vệ nguồn lợi và ứng dụng công nghệ."],
+["Một trường tổ chức tư vấn nghề nghiệp trong lĩnh vực thủy sản.",[
+"Người lao động cần sức khỏe, chăm chỉ, chịu khó và trách nhiệm.",
+"Người lao động không cần kiến thức kĩ thuật nếu đã có sức khỏe tốt.",
+"An toàn lao động và bảo vệ môi trường là yêu cầu cần tuân thủ.",
+"Yêu thích thiên nhiên, sinh vật và hoạt động ngoài trời có thể phù hợp với nghề."
+],[true,false,true,true],"Bài nêu yêu cầu phẩm chất, kiến thức, an toàn, môi trường và sự phù hợp nghề nghiệp."],
+["Một cơ sở nuôi muốn đạt quy trình sản xuất ổn định hơn.",[
+"VietGAP, GlobalGAP là các tiêu chuẩn nuôi hướng tới quản lí quy trình sản xuất.",
+"Áp dụng tiêu chuẩn giúp hạn chế dịch bệnh và góp phần bảo đảm vệ sinh môi trường.",
+"Các tiêu chuẩn cho phép bỏ qua việc theo dõi chất lượng sản phẩm đầu ra.",
+"Nuôi theo tiêu chuẩn có thể góp phần nâng cao hiệu quả và tính bền vững."
+],[true,true,false,true],"Quản lí quy trình tốt hỗ trợ hạn chế bệnh, tăng hiệu quả và bảo vệ môi trường."],
+["Một nhóm học sinh phân loại loài theo nguồn gốc.",[
+"Loài bản địa có nguồn gốc và phân bố tự nhiên tại khu vực địa lí xác định.",
+"Cá hồi vân và cá tầm là ví dụ loài bản địa được nêu trong bài.",
+"Cá diếc, ốc nhồi và ếch đồng là ví dụ loài thủy sản bản địa.",
+"Loài nhập nội là loài được đưa từ nước ngoài về nuôi ở Việt Nam."
+],[true,false,true,true],"Bài phân biệt bản địa và nhập nội theo nguồn gốc, nơi phân bố và lịch sử đưa vào nuôi."],
+["Một bạn sắp xếp sinh vật thủy sản theo đặc điểm cấu tạo.",[
+"Cá thuộc động vật có xương sống, bơi bằng vây và thở bằng mang.",
+"Tôm và cua thuộc nhóm động vật chân khớp, gọi là giáp xác.",
+"Thân mềm luôn có vỏ đá vôi bao phủ toàn bộ cơ thể.",
+"Rong, tảo là thực vật bậc thấp, có thể đơn bào hoặc đa bào."
+],[true,true,false,true],"Nhóm thân mềm có cơ thể mềm; vỏ có thể có hoặc thay đổi tùy loài."],
+["Một sơ đồ cần ghi đủ các nhóm theo cấu tạo.",[
+"Các nhóm gồm cá, giáp xác, thân mềm, rong tảo, bò sát và lưỡng cư.",
+"Bò sát và lưỡng cư được gộp chung thành một nhóm trong cách phân loại của bài.",
+"Rong và tảo được xếp cùng nhóm với động vật thân mềm vì đều sống dưới nước.",
+"Ếch là đại diện của nhóm lưỡng cư."
+],[true,true,false,true],"Bài có năm nhóm cấu tạo, trong đó bò sát và lưỡng cư được xếp chung một nhóm."],
+["Một nhóm tìm hiểu cách phân loại theo tính ăn.",[
+"Cá trắm cỏ là ví dụ đại diện cho nhóm ăn thực vật.",
+"Cá rô phi là ví dụ đại diện cho nhóm ăn động vật.",
+"Cá quả là ví dụ đại diện cho nhóm ăn động vật.",
+"Ba nhóm theo tính ăn là ăn thực vật, ăn tạp và ăn động vật."
+],[true,false,true,true],"Cá rô phi đại diện ăn tạp; cá quả ăn động vật."],
+["Một cơ sở chọn môi trường nuôi phù hợp cho cá.",[
+"Theo khả năng chịu mặn, thủy sản có thể thuộc nhóm nước ngọt, lợ hoặc mặn.",
+"Cá chép là ví dụ loài sống trong môi trường nước mặn.",
+"Cá song được nêu là loài sống trong môi trường nước mặn.",
+"Cá tầm và cá hồi vân thuộc nhóm cá ôn đới, nước lạnh."
+],[true,false,true,true],"Ví dụ trong bài: cá chép nước ngọt, cá song nước mặn, cá tầm và cá hồi vân nước lạnh."],
+["Một trang trại so sánh phương thức quảng canh.",[
+"Quảng canh dựa hoàn toàn vào con giống và thức ăn có trong tự nhiên.",
+"Quảng canh thường có diện tích nhỏ, vốn đầu tư cơ sở vật chất rất cao.",
+"Quảng canh có mật độ nuôi thấp và ít được đầu tư cơ sở vật chất.",
+"Vốn vận hành thấp là một ưu điểm của quảng canh."
+],[true,false,true,true],"Quảng canh thường có diện tích lớn, đầu tư thấp, mật độ thấp và dựa vào nguồn tự nhiên."],
+["Một người nuôi cân nhắc ưu và nhược điểm của quảng canh.",[
+"Quảng canh ít chịu một số rủi ro dịch bệnh và ô nhiễm môi trường.",
+"Sản lượng quảng canh thường cao hơn sản lượng nuôi thâm canh.",
+"Quản lí và vận hành sản xuất quảng canh có thể khó khăn.",
+"Hiệu quả kinh tế thấp và diện tích mô hình bị thu hẹp là những hạn chế được nêu."
+],[true,false,true,true],"Quảng canh có rủi ro thấp hơn ở một số mặt nhưng năng suất thấp, quản lí khó."],
+["Một mô hình bán thâm canh được mô tả trong báo cáo.",[
+"Bán thâm canh kiểm soát được một phần tăng trưởng và sản lượng.",
+"Thủy sản bán thâm canh chỉ phụ thuộc thức ăn tự nhiên, không dùng thức ăn bổ sung.",
+"Phương thức này kết hợp thức ăn tự nhiên và thức ăn nhân tạo.",
+"Bán thâm canh thường dễ vận hành và phù hợp điều kiện kinh tế người nuôi."
+],[true,false,true,true],"Bán thâm canh kết hợp thức ăn tự nhiên, nhân tạo và kiểm soát một phần quá trình nuôi."],
+["Một hộ so sánh bán thâm canh và thâm canh.",[
+"Bán thâm canh có hiệu quả kinh tế cao hơn quảng canh theo nội dung bài.",
+"Bán thâm canh thường có năng suất cao hơn thâm canh.",
+"Chưa áp dụng công nghệ cao là hạn chế của bán thâm canh được nêu.",
+"Quản lí dễ hơn và phù hợp điều kiện kinh tế là ưu điểm của bán thâm canh."
+],[true,false,true,true],"Bán thâm canh dễ quản lí, hiệu quả hơn quảng canh nhưng năng suất thấp hơn thâm canh."],
+["Một trang trại đầu tư hệ thống nuôi có kiểm soát.",[
+"Thâm canh sử dụng giống nhân tạo và thức ăn công nghiệp để quản lí tăng trưởng.",
+"Hệ thống cấp và thoát nước chủ động có thể là một phần của nuôi thâm canh.",
+"Thâm canh không cần quản lí nghiêm ngặt môi trường vì mật độ nuôi cao.",
+"Đầu tư lớn và rủi ro khi thiếu kiến thức, kĩ thuật là hạn chế của thâm canh."
+],[true,true,false,true],"Thâm canh kiểm soát chặt quá trình nuôi và cần vốn, kỹ thuật để giảm rủi ro."]
+];
+
+const shortq = [
+["Nêu hai nhóm thủy sản có thể cung cấp thực phẩm giàu protein, ngoài cá.",[["giap xac","tom","cua","ghe"],["than mem","hau","ngheu","so","oc","muc","rong","tao"]],"Ví dụ: giáp xác như tôm, cua; hoặc động vật thân mềm như nghêu, sò. Rong và tảo cũng là thực phẩm thủy sản.","Cần nêu được hai nhóm/loại phù hợp; phần đáp án mẫu nêu các ví dụ."],
+["Kim ngạch xuất khẩu thủy sản Việt Nam năm 2022 đạt khoảng bao nhiêu?",[["11 ti usd","11 ti đô","11 ty usd","11 ty đô","11"]],"Khoảng 11 tỉ USD.","Đây là số liệu được nêu trong sách giáo khoa."],
+["Nêu một lợi thế địa lí của Việt Nam đối với phát triển thủy sản biển và số liệu về chiều dài bờ biển.",[["bo bien"],["3260","3 260"]],"Bờ biển dài hơn 3 260 km; ngoài ra Việt Nam có vùng đặc quyền kinh tế rộng và nguồn thủy sản khá phong phú.","Cần có ý bờ biển và số liệu hơn 3 260 km."],
+["Kể tên hai dạng nguồn nước nội địa tạo điều kiện nuôi thủy sản nước ngọt.",[["song","suoi","kenh","rach"]],"Ví dụ: sông, suối, kênh, rạch.","Nêu được ít nhất hai dạng hệ thống nước nội địa."],
+["Theo mục tiêu trong bài, ngành thủy sản hướng tới giải quyết việc làm cho trên bao nhiêu người lao động?",[["3,5 trieu","3.5 trieu","3 5 trieu","3 trieu 5","3.5","3,5"]],"Trên 3,5 triệu người lao động.","Câu hỏi hỏi mục tiêu được nêu trong sách, không phải số liệu cập nhật ngoài bài."],
+["Tổng sản lượng thủy sản Việt Nam được đặt mục tiêu khoảng bao nhiêu vào năm 2030?",[["9,8 trieu tan","9.8 trieu tan","9 8 trieu tan","9.8","9,8"]],"Khoảng 9,8 triệu tấn.","Mục tiêu trong sách là tổng 9,8 triệu tấn."],
+["Sản lượng nuôi trồng và sản lượng khai thác trong mục tiêu năm 2030 lần lượt là bao nhiêu?",[["7 trieu","7,0"],["2,8 trieu","2.8","2,8"]],"Nuôi trồng 7,0 triệu tấn; khai thác 2,8 triệu tấn.","Cần ghi đúng cả hai số, đúng theo thứ tự nuôi trồng rồi khai thác."],
+["Nêu ba phương diện cần được cân nhắc trong phát triển thủy sản bền vững.",[["kinh te","kinh tế"],["nguon loi","nguồn lợi"],["moi truong","môi trường"]],"Kinh tế, nguồn lợi thủy sản và môi trường.","Cần đủ ba phương diện."],
+["Xu hướng điều chỉnh tỉ lệ nuôi trồng và khai thác để phát triển bền vững là gì?",[["tang","tăng"],["nuoi","nuôi"],["giam","giảm"],["khai thac","khai thác"]],"Tăng tỉ lệ nuôi trồng, giảm tỉ lệ khai thác.","Cần thể hiện đúng cả hai chiều điều chỉnh."],
+["Nêu hai tiêu chuẩn nuôi trồng thủy sản được đề cập trong bài.",[["vietgap"],["globalgap"]],"VietGAP và GlobalGAP.","Cần nêu đúng hai tiêu chuẩn."],
+["Theo nguồn gốc, thủy sản được phân loại thành hai nhóm nào?",[["ban dia","bản địa"],["nhap noi","nhập nội"]],"Loài thủy sản bản địa và loài thủy sản nhập nội.","Cần nêu đúng cả hai nhóm theo nguồn gốc."],
+["Nêu một ví dụ về loài thủy sản bản địa trong bài.",[["ca diep","cá diếc","oc nhoi","ốc nhồi","ech dong","ếch đồng"]],"Ví dụ: cá diếc, ốc nhồi hoặc ếch đồng.","Chấp nhận một trong các ví dụ được nêu."],
+["Nêu một ví dụ về loài thủy sản nhập nội trong bài.",[["ca hoi van","cá hồi vân","ca tam","cá tầm","ca nheo my","cá nheo mỹ"]],"Ví dụ: cá hồi vân, cá tầm hoặc cá nheo Mỹ.","Chấp nhận một trong các ví dụ được nêu."],
+["Kể tên đủ năm nhóm thủy sản theo đặc điểm cấu tạo.",[["ca"],["giap xac","giáp xác"],["than mem","thân mềm"],["rong","tao","rong tao"],["bo sat","lưỡng cư","luong cu"]],"Cá; động vật giáp xác; động vật thân mềm; rong, tảo; bò sát và lưỡng cư.","Cần nêu đủ năm nhóm; nhóm cuối có thể ghi chung bò sát và lưỡng cư."],
+["Kể tên ba nhóm thủy sản theo tính ăn.",[["thuc vat","thực vật"],["an tap","ăn tạp"],["dong vat","động vật"]],"Nhóm ăn thực vật, nhóm ăn tạp và nhóm ăn động vật.","Cần nêu đủ ba nhóm."],
+["Theo khả năng chịu mặn, thủy sản được chia thành ba nhóm môi trường nào?",[["nuoc ngot","nước ngọt"],["nuoc lo","nước lợ"],["nuoc man","nước mặn"]],"Nước ngọt, nước lợ và nước mặn.","Cần nêu đủ ba nhóm."],
+["Nêu hai ví dụ cá ôn đới, nước lạnh được nêu trong bài.",[["ca tam","cá tầm"],["ca hoi van","cá hồi vân"]],"Cá tầm và cá hồi vân.","Cần nêu đúng cả hai ví dụ."],
+["Nuôi quảng canh dựa chủ yếu vào nguồn con giống và thức ăn nào?",[["tu nhien","tự nhiên"]],"Dựa hoàn toàn vào con giống và thức ăn tự nhiên.","Từ khóa cốt lõi là nguồn tự nhiên."],
+["Nuôi bán thâm canh dựa vào những nguồn thức ăn nào?",[["tu nhien","tự nhiên"],["nhan tao","nhân tạo"]],"Kết hợp thức ăn tự nhiên và thức ăn nhân tạo.","Cần nêu đủ hai nguồn thức ăn."],
+["Nêu ba đầu vào/đặc điểm kiểm soát tiêu biểu của nuôi thâm canh.",[["giong nhan tao","giống nhân tạo"],["thuc an cong nghiep","thức ăn công nghiệp"],["cap thoat nuoc","nguon nuoc","nguồn nước","nuoc cap","nước cấp"]],"Giống nhân tạo, thức ăn công nghiệp, nguồn nước cấp và thoát chủ động; môi trường được quản lí nghiêm ngặt.","Cần nêu ít nhất ba ý: giống nhân tạo, thức ăn công nghiệp, nước chủ động hoặc môi trường quản lí nghiêm."]
+];
+
+function norm(s){
+  return (s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();
+}
+function shuffle(a){
+  const out=a.slice();
+  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
+  return out;
+}
+const chosen = mcq.map(q=>shuffle(q[1].map((t,i)=>({t:t,ok:i===q[2]}))));
+const exam = document.getElementById("exam");
+function makeSection(id,title,desc){const s=document.createElement("section");s.id=id;s.className="section";s.innerHTML='<div class="sectionhead"><h2>'+title+'</h2><p>'+desc+'</p></div>';exam.appendChild(s);return s}
+const s1=makeSection("mcq","I · Trắc nghiệm 4 lựa chọn","60 câu · Chọn một phương án đúng nhất. Thứ tự phương án được đảo mỗi lần mở trang.");
+const s2=makeSection("tf","II · Đúng / sai","20 câu · Đọc tình huống và chọn Đúng hoặc Sai cho từng nhận định.");
+const s3=makeSection("short","III · Trả lời ngắn","20 câu · Viết câu trả lời ngắn gọn; đáp án được chấm theo từ khóa.");
+
+mcq.forEach((q,i)=>{
+  const card=document.createElement("article");card.className="card";card.id="m"+i;
+  const title=document.createElement("div");title.className="qtitle";title.innerHTML='<span class="qnum">Câu '+(i+1)+'</span><div><div class="qtext">'+q[0]+'</div><div class="meta">Bài '+(i<30?"8":"9")+'</div></div>';card.appendChild(title);
+  const opts=document.createElement("div");opts.className="options";
+  chosen[i].forEach((o,j)=>{
+    const lab=document.createElement("label");lab.className="opt";
+    lab.innerHTML='<input type="radio" name="mc'+i+'" value="'+j+'"><b>'+String.fromCharCode(65+j)+'.</b><span>'+o.t+'</span>';
+    opts.appendChild(lab);
+  });
+  card.appendChild(opts);
+  const fb=document.createElement("div");fb.className="feedback";fb.id="mfb"+i;card.appendChild(fb);s1.appendChild(card);
+});
+tf.forEach((q,i)=>{
+  const card=document.createElement("article");card.className="card";card.id="t"+i;
+  const title=document.createElement("div");title.className="qtitle";title.innerHTML='<span class="qnum">Câu '+(i+1)+'</span><div><div class="qtext">'+q[0]+'</div><div class="meta">Bài '+(i<10?"8":"9")+' · Chọn cho cả bốn nhận định</div></div>';card.appendChild(title);
+  const grid=document.createElement("div");grid.className="tfgrid";
+  q[1].forEach((statement,j)=>{
+    const item=document.createElement("div");item.className="tfitem";
+    item.innerHTML='<p class="tfstatement"><b>'+String.fromCharCode(97+j)+')</b> '+statement+'</p><div class="tfchoice"><label><input type="radio" name="tf'+i+'_'+j+'" value="true"> Đúng</label><label><input type="radio" name="tf'+i+'_'+j+'" value="false"> Sai</label></div>';
+    grid.appendChild(item);
+  });
+  card.appendChild(grid);
+  const fb=document.createElement("div");fb.className="feedback";fb.id="tfb"+i;card.appendChild(fb);s2.appendChild(card);
+});
+shortq.forEach((q,i)=>{
+  const card=document.createElement("article");card.className="card";card.id="s"+i;
+  const title=document.createElement("div");title.className="qtitle";title.innerHTML='<span class="qnum">Câu '+(i+1)+'</span><div><div class="qtext">'+q[0]+'</div><div class="meta">Bài '+(i<10?"8":"9")+'</div></div>';card.appendChild(title);
+  const ta=document.createElement("textarea");ta.className="field";ta.id="short"+i;ta.placeholder="Nhập câu trả lời ngắn…";ta.setAttribute("aria-label","Câu trả lời ngắn câu "+(i+1));card.appendChild(ta);
+  const fb=document.createElement("div");fb.className="feedback";fb.id="sfb"+i;card.appendChild(fb);s3.appendChild(card);
+});
+
+function updateProgress(){
+  let n=0;
+  mcq.forEach((q,i)=>{if(document.querySelector('input[name="mc'+i+'"]:checked'))n++});
+  tf.forEach((q,i)=>{if(q[1].some((_,j)=>document.querySelector('input[name="tf'+i+'_'+j+'"]:checked')))n++});
+  shortq.forEach((q,i)=>{if(document.getElementById("short"+i).value.trim())n++});
+  const total=mcq.length+tf.length+shortq.length;
+  document.getElementById("progress").value=n;document.getElementById("progressText").textContent="Đã trả lời "+n+"/"+total;
+}
+document.addEventListener("change",updateProgress);
+document.addEventListener("input",updateProgress);
+function showFeedback(el,good,text){el.className="feedback show "+(good?"good":"bad");el.innerHTML=text}
+function checkShort(input,groups,index){
+  const value=norm(input);
+  if(index===3)return ["song","suoi","kenh","rach"].filter(word=>value.includes(word)).length>=2;
+  return groups.every(group=>group.some(word=>value.includes(norm(word))));
+}
+document.getElementById("submitBtn").addEventListener("click",()=>{
+  let mcScore=0,tfScore=0,shortScore=0,answered=0;
+  mcq.forEach((q,i)=>{
+    const picked=document.querySelector('input[name="mc'+i+'"]:checked');
+    if(picked)answered++;
+    const correct=chosen[i].findIndex(o=>o.ok);
+    const good=!!picked&&Number(picked.value)===correct;
+    if(good)mcScore++;
+    const letter=String.fromCharCode(65+correct);
+    showFeedback(document.getElementById("mfb"+i),good,(good?"Chính xác. ":"Chưa đúng. ")+"Đáp án: <b>"+letter+". "+chosen[i][correct].t+"</b><br>"+q[3]);
+  });
+  tf.forEach((q,i)=>{
+    let all=true,provided=0;
+    q[1].forEach((_,j)=>{
+      const picked=document.querySelector('input[name="tf'+i+'_'+j+'"]:checked');
+      if(picked)provided++;
+      const good=!!picked&&(picked.value==="true")===q[2][j];
+      if(!good)all=false;
+    });
+    if(provided>0)answered++;
+    if(all)tfScore++;
+    const key=q[2].map((v,j)=>String.fromCharCode(97+j)+") "+(v?"Đúng":"Sai")).join(" · ");
+    showFeedback(document.getElementById("tfb"+i),all,"Đáp án: <b>"+key+"</b><br>"+q[3]);
+  });
+  shortq.forEach((q,i)=>{
+    const value=document.getElementById("short"+i).value.trim();
+    if(value)answered++;
+    const good=value.length>0&&checkShort(value,q[1],i);
+    if(good)shortScore++;
+    showFeedback(document.getElementById("sfb"+i),good,(good?"Đạt từ khóa. ":"Chưa đủ từ khóa theo đáp án mẫu. ")+"<b>Đáp án gợi ý:</b> "+q[2]+"<br>"+q[3]);
+  });
+  const total=mcScore+tfScore+shortScore;
+  const name=document.getElementById("studentName").value.trim();
+  const result=document.getElementById("results");
+  result.innerHTML='<h2>Kết quả'+(name?" · "+name:"")+'</h2><div class="score">'+total+' / 100 điểm</div><div class="resultgrid"><div class="resultbox"><b>Trắc nghiệm</b><br>'+mcScore+' / 60</div><div class="resultbox"><b>Đúng / sai</b><br>'+tfScore+' / 20 câu trọn vẹn</div><div class="resultbox"><b>Trả lời ngắn</b><br>'+shortScore+' / 20</div></div><p class="smallprint">Đã điền '+answered+' / 100 câu. Điểm trả lời ngắn dựa trên từ khóa; hãy tự đối chiếu câu diễn đạt tương đương với đáp án gợi ý.</p>';
+  result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(!confirm("Xóa toàn bộ câu trả lời và làm lại đề?"))return;
+  document.querySelectorAll('input[type="radio"]').forEach(x=>x.checked=false);
+  document.querySelectorAll("textarea").forEach(x=>x.value="");
+  document.querySelectorAll(".feedback").forEach(x=>{x.className="feedback";x.textContent=""});
+  document.getElementById("results").classList.remove("show");
+  document.getElementById("studentName").value="";
+  updateProgress();window.scrollTo({top:0,behavior:"smooth"});
+});
+updateProgress();
+</script>
+</body>
+</html>
